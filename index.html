@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAssure - Votre Partenaire de Confiance en Assurance</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #ffcc00 !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .btn-primary {
+            background-color: #ffcc00;
+            border: none;
+            color: #0066cc;
+            font-weight: 600;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffdd33;
+            color: #004499;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #0066cc;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Services */
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,102,204,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Features */
+        .features-section {
+            background-color: #f8f9fa;
+        }
+
+        .feature-item {
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #0066cc;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .feature-item i {
+            color: #ffcc00;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            background: white;
+        }
+
+        .pricing-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 10px 30px rgba(0,102,204,0.2);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border-color: #ffcc00;
+            background: linear-gradient(135deg, #f0f7ff 0%, #fff9e6 100%);
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin: 20px 0;
+        }
+
+        .price-period {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Team */
+        .team-section {
+            background-color: #f8f9fa;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #0066cc;
+        }
+
+        .team-member h4 {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: white;
+        }
+
+        .testimonial-card {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffcc00;
+        }
+
+        .testimonial-stars {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: none;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(0,102,204,0.2);
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #002244;
+            color: white;
+            padding: 40px 0 20px 0;
+        }
+
+        .footer-section h5 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffcc00;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffcc00;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #aaa;
+            margin-top: 30px;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-shield-alt"></i> SecureAssure
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Tarifs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Équipe</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Votre Assurance, Notre Priorité</h1>
+            <p>Protégez ce qui compte le plus avec nos solutions d'assurance complètes et fiables</p>
+            <button class="btn btn-primary" onclick="scrollTo('contact')">Demander un Devis</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <p class="section-subtitle">Découvrez notre gamme complète de produits d'assurance</p>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-car"></i></div>
+                        <h3>Assurance Auto</h3>
+                        <p>Couverture complète pour tous les types de véhicules avec assistance 24/7</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-home"></i></div>
+                        <h3>Assurance Habitation</h3>
+                        <p>Protégez votre maison et vos biens contre tous les sinistres</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Assurance Santé</h3>
+                        <p>Couverture médicale complète pour vous et votre famille</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Assurance Professionnel</h3>
+                        <p>Solutions adaptées à vos besoins professionnels et commerciaux</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Choisir SecureAssure ?</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Plus de 20 ans d'expérience</h5>
+                        <p>Une expertise reconnue dans le secteur de l'assurance</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Tarifs Compétitifs</h5>
+                        <p>Les meilleurs prix du marché sans compromis sur la qualité</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Traitement Rapide</h5>
+                        <p>Sinistres traités en moins de 48 heures</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Service Client 24/7</h5>
+                        <p>Notre équipe toujours disponible pour vous assister</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Garanties Flexibles</h5>
+                        <p>Adaptez votre couverture à vos besoins spécifiques</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h5>Plateforme Numérique</h5>
+                        <p>Gestion facile de votre dossier en ligne</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section pricing-section">
+        <div class="container">
+            <h2 class="section-title">Nos Tarifs</h2>
+            <p class="section-subtitle">Choisissez le plan qui correspond à vos besoins</p>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="pricing-card">
+                        <h3>Basique</h3>
+                        <div class="price">49€<span class="price-period">/mois</span></div>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Couverture de base</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Support par email</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Délai de traitement: 72h</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Choisir</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="pricing-card featured">
+                        <h3>Professionnel</h3>
+                        <div class="price">89€<span class="price-period">/mois</span></div>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Couverture complète</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Support 24/7</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Délai de traitement: 24h</li>
+                        </ul>
+                        <button class="btn btn-primary w-100">Choisir</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="pricing-card">
+                        <h3>Premium</h3>
+                        <div class="price">149€<span class="price-period">/mois</span></div>
+                        <ul class="list-unstyled mb-4">
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Couverture maximale</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Support prioritaire</li>
+                            <li><i class="fas fa-check" style="color: #0066cc;"></i> Traitement immédiat</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Choisir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section team-section">
+        <div class="container">
+            <h2 class="section-title">Notre Équipe</h2>
+            <p class="section-subtitle">Des professionnels dédiés à votre satisfaction</p>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Jean Dupont">
+                        <h4>Jean Dupont</h4>
+                        <p>Directeur Général</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=2" alt="Marie Martin">
+                        <h4>Marie Martin</h4>
+                        <p>Responsable Sinistres</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="Pierre Durand">
+                        <h4>Pierre Durand</h4>
+                        <p>Chef Commercial</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-member">
+                        <img src="https://i.pravatar.cc/150?img=4" alt="Sophie Bernard">
+                        <h4>Sophie Bernard</h4>
+                        <p>Responsable Client</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Témoignages de Nos Clients</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Service excellent et tarifs très compétitifs. Je recommande vivement SecureAssure !"</p>
+                        <p class="testimonial-author">- Alexandre L.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Équipe professionnelle et réactive. Mon sinistre a été traité en 24h !"</p>
+                        <p class="testimonial-author">- Nathalie C.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"La meilleure décision pour ma famille. Couverture complète et prix imbattable."</p>
+                        <p class="testimonial-author">- Marc T.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="name" placeholder="Votre Nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" id="email" placeholder="Votre Email" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="phone" class="form-control" id="phone" placeholder="Votre Téléphone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <select class="form-control" id="service" required>
+                                    <option value="">Sélectionnez un service</option>
+                                    <option value="auto">Assurance Auto</option>
+                                    <option value="habitation">Assurance Habitation</option>
+                                    <option value="sante">Assurance Santé</option>
+                                    <option value="professionnel">Assurance Professionnelle</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Votre Message" required></textarea>
+                        <button type="submit" class="btn btn-primary w-100" style="background-color: #ffcc00; color: #0066cc;">Envoyer le Formulaire</button>
+                    </form>
+                    <div id="successMessage" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(255,255,255,0.2); border-radius: 5px; color: white;">
+                        <i class="fas fa-check-circle"></i> Merci ! Votre message a été envoyé avec succès. Nous vous contacterons bientôt.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <h5><i class="fas fa-shield-alt"></i> SecureAssure</h5>
+                        <p>Votre partenaire de confiance en assurance depuis 2000</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <h5>Services</h5>
+                        <a href="#services">Assurance Auto</a>
+                        <a href="#services">Assurance Habitation</a>
+                        <a href="#services">Assurance Santé</a>
+                        <a href="#services">Assurance Professionnel</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <h5>Entreprise</h5>
+                        <a href="#team">À Propos</a>
+                        <a href="#team">Notre Équipe</a>
+                        <a href="#">Mentions Légales</a>
+                        <a href="#">Politique de Confidentialité</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <h5>Contact</h5>
+                        <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                        <p><i class="fas fa-envelope"></i> contact@secureassure.fr</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Avenue Paris, 75000 France</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SecureAssure. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll
+        function scrollTo(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            // Validate form
+            if (name && email && phone && service && message) {
+                // Hide form
+                document.getElementById('contactForm').style.display = 'none';
+                
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('contactForm').style.display = 'block';
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Navbar animation on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Add fade-in animation to cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.service-card, .pricing-card, .team-member').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
